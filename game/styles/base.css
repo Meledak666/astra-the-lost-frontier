@@ -1,0 +1,92 @@
+/* ASTRA base layout: canvas world + DOM panels. All fonts are local
+   system sans-serif — no remote fonts, no network. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: var(--bg-deep); color: var(--text-main); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#game-canvas { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+
+/* G4 polish: panels fade/slide in (150–300 ms per spec §9); the next
+   scan dot pulses so the player always knows which pulse comes next. */
+@keyframes panel-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 10px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(49, 198, 216, 0.55); } 50% { box-shadow: 0 0 0 7px rgba(49, 198, 216, 0); } }
+.panel { animation: panel-in 180ms ease-out; }
+.overlay > div { animation: overlay-in 180ms ease-out; }
+.scan-dots .dot.next { animation: dot-pulse 1.1s ease-out infinite; }
+
+button { font: inherit; color: var(--text-main); background: rgba(49, 198, 216, 0.14); border: 1px solid var(--border); border-radius: 8px; padding: 9px 16px; cursor: pointer; transition: background 150ms, border-color 150ms; }
+button:hover:not(:disabled) { background: rgba(49, 198, 216, 0.3); border-color: var(--accent-cyan); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: var(--accent-cyan); color: #04222e; border-color: var(--accent-cyan); font-weight: 700; }
+button.primary:hover { background: #5fd6e4; }
+
+/* HUD */
+.hud { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: linear-gradient(rgba(6, 19, 33, 0.9), rgba(6, 19, 33, 0)); pointer-events: none; z-index: 5; }
+.hud-resources { display: flex; gap: 12px; flex-wrap: wrap; }
+.hud-resources .res { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 14px; white-space: nowrap; }
+.hud-score { font-weight: 700; color: var(--accent-amber); }
+.hud-mission { font-size: 13px; color: var(--text-muted); flex: 1; min-width: 120px; }
+.hud-btn { pointer-events: auto; padding: 6px 12px; }
+.hud-log { position: fixed; left: 14px; bottom: 14px; max-width: 420px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.log-line { background: rgba(9, 32, 52, 0.96); border-left: 3px solid var(--accent-cyan); border-radius: 4px; padding: 5px 9px; font-size: 13px; }
+.log-line.log-discovery { border-left-color: var(--accent-green); }
+.log-line.log-mission { border-left-color: var(--accent-amber); }
+
+/* Overlays and panels */
+.overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(3, 10, 18, 0.72); z-index: 20; }
+.title-inner, .tutorial-inner, .pause-inner, .recovery-inner, .victory-inner { max-width: 560px; width: calc(100% - 40px); background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px; text-align: center; }
+.victory-inner h1 { font-size: 44px; line-height: 0.95; margin: 0 0 10px; letter-spacing: 0.04em; }
+.victory-inner h1 span { font-size: 22px; color: var(--accent-cyan); letter-spacing: 0.22em; }
+.victory-inner .planet-facts { text-align: left; }
+.confirm-modal { z-index: 30; }
+.title-kicker { letter-spacing: 0.18em; font-size: 12px; color: var(--accent-cyan); margin: 0 0 8px; }
+.title-inner h1 { font-size: 52px; line-height: 0.95; margin: 0 0 10px; letter-spacing: 0.04em; }
+.title-inner h1 span { font-size: 24px; color: var(--accent-cyan); letter-spacing: 0.22em; }
+.title-tag { color: var(--text-muted); margin: 0 0 20px; }
+.title-actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; }
+.title-settings { display: flex; gap: 18px; justify-content: center; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+.title-controls { font-size: 12px; color: var(--text-muted); margin: 0; }
+.tutorial-inner h2, .pause-inner h2 { margin-top: 0; }
+.tutorial-progress { color: var(--text-muted); font-size: 13px; }
+
+.panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100% - 40px)); max-height: calc(100% - 120px); overflow: auto; background: rgba(9, 32, 52, 0.97); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; z-index: 15; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+.panel h2 { margin: 0 0 6px; }
+.panel p { color: var(--text-muted); }
+.planet-biome { color: var(--accent-cyan); text-transform: capitalize; margin: 0 0 8px; }
+.planet-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0; }
+.planet-facts dt { color: var(--text-muted); }
+.planet-facts dd { margin: 0; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.panel-note { font-size: 13px; color: var(--accent-amber); }
+
+.scan-dots { display: flex; gap: 10px; margin: 14px 0; }
+.scan-dots .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent-cyan); }
+.scan-dots .dot.done { background: var(--accent-cyan); }
+.scan-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.discovery-name { font-size: 20px; color: var(--text-main); }
+.rarity { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid currentColor; border-radius: 6px; padding: 2px 7px; }
+.rarity-common { color: #b9c7d4; }
+.rarity-rare { color: var(--accent-cyan); }
+.rarity-epic { color: #c98bf0; }
+.rarity-legendary { color: var(--accent-amber); }
+.discovery-lore { font-style: italic; }
+.discovery-reward { color: var(--accent-green); }
+
+.codex-list { list-style: none; padding: 0; margin: 10px 0; }
+.codex-list li { padding: 7px 0; border-bottom: 1px solid rgba(49, 198, 216, 0.15); font-size: 14px; }
+.mission-objective { color: var(--text-muted); font-size: 13px; }
+.mission-reward { color: var(--accent-green); font-size: 13px; }
+
+.shipyard-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.shipyard-row h3 { margin: 0 0 4px; }
+.shipyard-row p { margin: 4px 0; }
+.upgrade-owned { color: var(--accent-green); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+.surface-actions { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 10px; align-items: center; z-index: 5; }
+.surface-help { font-size: 12px; color: var(--text-muted); background: rgba(9, 32, 52, 0.8); padding: 6px 10px; border-radius: 6px; }
+.interact-hint { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--bg-panel); border: 1px solid var(--accent-cyan); color: var(--text-main); padding: 8px 16px; border-radius: 8px; z-index: 6; font-weight: 600; }
+.hazard-banner { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); background: rgba(9, 32, 52, 0.95); border: 1px solid var(--accent-amber); color: var(--accent-amber); padding: 8px 16px; border-radius: 8px; z-index: 6; font-weight: 600; font-size: 14px; }
+.hazard-banner.hazard-active { border-color: #ff6a3c; color: #ff8a5c; }
+.codex-filters { margin: 4px 0 8px; }
+.codex-filters button { padding: 5px 12px; font-size: 13px; }

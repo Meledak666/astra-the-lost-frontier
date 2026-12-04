@@ -1,0 +1,13 @@
+/* ASTRA visual tokens — premium indie sci-fi, readable first. */
+:root {
+  --bg-deep: #061321;
+  --bg-panel: rgba(9, 32, 52, 0.92);
+  --accent-cyan: #31c6d8;
+  --accent-amber: #e6a34a;
+  --accent-green: #50dca0;
+  --accent-danger: #ff7a6e;
+  --text-main: #e8f4ff;
+  --text-muted: #9fc3d8;
+  --border: rgba(49, 198, 216, 0.35);
+  --radius: 10px;
+}
