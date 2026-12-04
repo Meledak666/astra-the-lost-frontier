@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRA: The Lost Frontier</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+<div id="hud" class="hud"></div>
+<div id="surface-actions" class="surface-actions hidden">
+  <span id="rover-battery" class="surface-help">Battery 100</span>
+  <button id="btn-surface-orbit" type="button">Return to orbit</button>
+  <span class="surface-help">WASD / arrows — drive · E — interact · Esc — pause</span>
+</div>
+<div id="interact-hint" class="interact-hint hidden"></div>
+<div id="hazard-banner" class="hazard-banner hidden"></div>
+
+<div id="title-screen" class="overlay hidden"></div>
+<div id="tutorial-screen" class="overlay hidden"></div>
+<div id="planet-panel" class="panel hidden"></div>
+<div id="scan-panel" class="panel hidden"></div>
+<div id="discovery-modal" class="panel hidden"></div>
+<div id="codex-panel" class="panel hidden"></div>
+<div id="shipyard-panel" class="panel hidden"></div>
+<div id="final-panel" class="panel hidden"></div>
+<div id="pause-screen" class="overlay hidden"></div>
+<div id="recovery-screen" class="overlay hidden"></div>
+<div id="victory-screen" class="overlay hidden"></div>
+<div id="confirm-modal" class="panel confirm-modal hidden"></div>
+
+<script type="module" src="src/boot.js"></script>
+</body>
+</html>
